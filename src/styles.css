@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: oklch(0.15 0.02 270);
+  --color-foreground: oklch(0.98 0 0);
+  --color-muted: oklch(0.22 0.02 270);
+  --color-muted-foreground: oklch(0.7 0.02 270);
+  --color-primary: oklch(0.68 0.18 260);
+  --color-primary-foreground: oklch(0.98 0 0);
+  --color-accent: oklch(0.7 0.2 300);
+  --color-success: oklch(0.78 0.18 150);
+  --color-warning: oklch(0.82 0.18 80);
+  --color-destructive: oklch(0.65 0.22 25);
+}
+
+:root { color-scheme: dark; }
+
+[data-theme="light"] {
+  --color-background: oklch(0.97 0.005 270);
+  --color-foreground: oklch(0.15 0.02 270);
+  --color-muted: oklch(0.92 0.01 270);
+  --color-muted-foreground: oklch(0.45 0.02 270);
+}
+
+[data-theme="light"] body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, color-mix(in oklab, var(--color-primary) 10%, transparent), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, color-mix(in oklab, var(--color-accent) 8%, transparent), transparent 60%),
+    var(--color-background);
+}
+
+[data-theme="light"] .glass {
+  background: color-mix(in oklab, white 70%, transparent);
+  border: 1px solid color-mix(in oklab, black 10%, transparent);
+}
+
+[data-theme="light"] .text-gradient {
+  background: linear-gradient(135deg, oklch(0.55 0.18 260), oklch(0.55 0.2 300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, color-mix(in oklab, var(--color-primary) 22%, transparent), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, color-mix(in oklab, var(--color-accent) 18%, transparent), transparent 60%),
+    var(--color-background);
+  color: var(--color-foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100%;
+}
+
+.glass {
+  background: color-mix(in oklab, white 5%, transparent);
+  border: 1px solid color-mix(in oklab, white 10%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.75rem 1.5rem; border-radius: 0.75rem;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  color: var(--color-primary-foreground);
+  font-weight: 600;
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+  box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--color-primary) 50%, transparent);
+}
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+.btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp .4s ease both; }
+
+@keyframes pulseGlow {
+  0%,100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-primary) 60%, transparent); }
+  50% { box-shadow: 0 0 0 18px color-mix(in oklab, var(--color-primary) 0%, transparent); }
+}
+.pulse-glow { animation: pulseGlow 1.8s ease-in-out infinite; }
+
+@keyframes mouthTalk {
+  0%,100% { transform: scaleY(0.2); }
+  50%       { transform: scaleY(1.3); }
+}
+.mouth-talk { animation: mouthTalk .3s ease-in-out infinite; }
